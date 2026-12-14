@@ -42,6 +42,7 @@ const caseStudy = (title) => `/projects/${projects.find((p) => p.title === title
 
 const PROJECTS = [
   {
+    id: 'project-1', verb: 'Plan',
     title: 'Project 1: A* path planning',
     href: repo('A-Star-Path-Planning'),
     demo: 'astar',
@@ -56,6 +57,7 @@ const PROJECTS = [
     caption: 'My Project 1 navigation system driving an MBot Omni through a maze, with the planned path on the laptop.',
   },
   {
+    id: 'project-2', verb: 'Simulate',
     title: 'Project 2: Pendularm',
     href: repo('Pendularm'),
     demo: 'pendularm',
@@ -73,6 +75,7 @@ const PROJECTS = [
     ],
   },
   {
+    id: 'project-3', verb: 'Pose',
     title: 'Project 3: Forward kinematics',
     href: repo('Forward-Kinematics'),
     demo: 'fk',
@@ -87,6 +90,7 @@ const PROJECTS = [
     caption: 'The RX200 arm performing a wave choreography sent from my Project 3 runtime.',
   },
   {
+    id: 'project-4', verb: 'Solve',
     title: 'Project 4: Inverse kinematics',
     href: repo('Inverse-Kinematics'),
     demo: 'ik',
@@ -104,6 +108,7 @@ const PROJECTS = [
     ],
   },
   {
+    id: 'project-6', verb: 'Replan',
     title: 'Project 6: Navigation that replans',
     href: repo('advanced-path-planning'),
     facts: 'behavior tree · lidar check · replan and recover',
@@ -127,15 +132,35 @@ export default function AutoRob() {
   return (
     <article className="page-project page-autorob">
       <header className="container">
-      <h1>AutoRob portfolio</h1>
-      <p className="ar-lede">
-        My work on Projects 1 through 4 and Project 6 of AutoRob (EECS 367) at the University of Michigan. Each project
-        adds to one robot runtime that I built with AI coding tools, as the course intends.
-      </p>
+      <div className="ar-intro">
+        <div>
+          <h1>AutoRob portfolio</h1>
+          <p className="ar-lede">
+            My work on Projects 1 through 4 and Project 6 of AutoRob (EECS 367) at the University of Michigan. Each project
+            adds to one robot runtime that I built with AI coding tools, as the course intends.
+          </p>
+        </div>
+        <div className="ar-side">
+          <nav aria-label="Projects">
+            <ol className="ar-index">
+              {PROJECTS.map((p) => (
+                <li key={p.id}>
+                  <a href={`#${p.id}`}><span>{p.id.slice(-1).padStart(2, '0')}</span>{p.verb}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <dl className="ar-metrics">
+            <div><dt>A* vs Dijkstra node expansions on the demo maze</dt><dd>191 vs 322</dd></div>
+            <div><dt>transform publish interval (Project 3)</dt><dd>0.1 s</dd></div>
+            <div><dt>real robots: MBot Omni and RX200 arm</dt><dd>2</dd></div>
+          </dl>
+        </div>
+      </div>
       </header>
       <div className="container">
       {PROJECTS.map((p) => (
-        <section key={p.title} className="ar-project" aria-label={p.title}>
+        <section key={p.title} id={p.id} className="ar-project" aria-label={p.title}>
           <div>
             <h2>{p.title}</h2>
             <p className="ar-facts">{p.facts}</p>
