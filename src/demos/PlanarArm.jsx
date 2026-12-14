@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 const SIZE = 480;
 
 // The canvas both planar demos draw on. Click to set a target; the sliders do the same from a keyboard.
-export default function PlanarArm({ joints, target, reach, onTarget, label }) {
+export default function PlanarArm({ joints, target, reach, onTarget, label, readout }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -11,6 +11,11 @@ export default function PlanarArm({ joints, target, reach, onTarget, label }) {
     const css = getComputedStyle(canvas);
     const v = (name) => css.getPropertyValue(name).trim();
     const ctx = canvas.getContext('2d');
+    // Backing store at device pixels; drawing stays in SIZE units.
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = SIZE * dpr;
+    canvas.height = SIZE * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const scale = SIZE / 2 / (reach * 1.15);
     const at = ([x, y]) => [SIZE / 2 + x * scale, SIZE / 2 - y * scale];
 
@@ -50,11 +55,13 @@ export default function PlanarArm({ joints, target, reach, onTarget, label }) {
   };
 
   return (
-    <>
+    <div className="demo-split">
       <div className="demo-canvas">
-        <canvas ref={ref} width={SIZE} height={SIZE} onClick={click} aria-label={label} style={{ width: '100%', maxWidth: SIZE }} />
+        <canvas ref={ref} onClick={click} aria-label={label} style={{ width: '100%', aspectRatio: '1' }} />
       </div>
-      <div className="demo-controls">
+      <div className="demo-rail">
+        {readout}
+        <div className="demo-controls" style={{ marginTop: 16 }}>
         {['x', 'y'].map((axis, i) => (
           <label key={axis}>
             Target {axis}
@@ -64,7 +71,8 @@ export default function PlanarArm({ joints, target, reach, onTarget, label }) {
             />
           </label>
         ))}
+        </div>
       </div>
-    </>
+    </div>
   );
 }

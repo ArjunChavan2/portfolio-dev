@@ -262,10 +262,7 @@ export default function FkDemo() {
   return (
     <div className="demo">
       <div className="demo-toolbar">
-        <div className="demo-controls" style={{ marginTop: 0 }}>
-          <button type="button" className="btn btn-primary" onClick={() => setPlaying((p) => !p)}>
-            {playing ? 'Pause' : 'Play'}
-          </button>
+        <div className="demo-opts">
           <label>
             Choreography
             <select
@@ -284,63 +281,59 @@ export default function FkDemo() {
             <span className="demo-value">{speed}×</span>
           </label>
         </div>
-        <div className="demo-controls" style={{ marginTop: 0 }}>
-          <label>
-            Zoom
-            <input
-              type="range" min="1.3" max="4" step="0.1" value={distance}
-              onChange={(e) => setDistance(Number(e.target.value))}
-            />
-          </label>
-          <label>
-            <input type="checkbox" checked={showFrames} onChange={(e) => setShowFrames(e.target.checked)} />
-            Link frames
-          </label>
-          <button type="button" className="btn" onClick={reset}>Reset</button>
+        <div className="demo-actions">
+          <button type="button" className="btn btn-primary" onClick={() => setPlaying((p) => !p)}>
+            {playing ? 'Pause' : 'Play'}
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={reset}>Reset</button>
         </div>
       </div>
 
-      <div className="fk-stage">
-        <div className="demo-canvas" ref={wrapRef}>
-          <canvas
-            ref={canvasRef}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-            className="fk"
-            aria-label={`${robot.name}, posed by forward kinematics`}
-            role="img"
-          />
-          <dl className="fk-stats">
-            <div>
-              <dt>Links posed</dt>
-              <dd>{readout.links} <span className="muted">of {robot.links.length}</span></dd>
-            </div>
-            <div>
-              <dt>Joints driven</dt>
-              <dd>{joints.length}</dd>
-            </div>
-            <div>
-              <dt>Left hand, world</dt>
-              <dd>{readout.hand.map((v) => v.toFixed(2)).join(', ')} <span className="muted">m</span></dd>
-            </div>
-            <div>
-              <dt>Pose</dt>
-              <dd className="muted">{readout.pose}</dd>
-            </div>
-          </dl>
-        </div>
+      <div className="demo-canvas" ref={wrapRef}>
+        <canvas
+          ref={canvasRef}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          className="fk"
+          aria-label={`${robot.name}, posed by forward kinematics`}
+          role="img"
+        />
       </div>
-      <p className="demo-hint">
-        Drag the robot to orbit it. Move any slider to take over and pose it by hand; the sliders are the
-        robot&apos;s own joints, read from its URDF with their real limits.
-      </p>
-      {reference && (
-        <p className="demo-hint fk-ref">
-          Reference: <a href={`https://www.youtube.com/shorts/${reference.id}`} target="_blank" rel="noreferrer">{reference.title}</a>, {reference.credit} on YouTube
-        </p>
-      )}
+
+      <dl className="demo-readout">
+        <div>
+          <dt>Links posed</dt>
+          <dd>{readout.links} <span className="muted">of {robot.links.length}</span></dd>
+        </div>
+        <div>
+          <dt>Joints driven</dt>
+          <dd>{joints.length}</dd>
+        </div>
+        <div>
+          <dt>Left hand, world</dt>
+          <dd>{readout.hand.map((v) => v.toFixed(2)).join(', ')} <span className="muted">m</span></dd>
+        </div>
+        <div>
+          <dt>Pose</dt>
+          <dd className="muted">{readout.pose}</dd>
+        </div>
+      </dl>
+
+      <div className="demo-controls">
+        <label>
+          Zoom
+          <input
+            type="range" min="1.3" max="4" step="0.1" value={distance}
+            onChange={(e) => setDistance(Number(e.target.value))}
+          />
+        </label>
+        <label>
+          <input type="checkbox" checked={showFrames} onChange={(e) => setShowFrames(e.target.checked)} />
+          Link frames
+        </label>
+      </div>
 
       <div className="fk-joints">
         <div className="segmented" role="group" aria-label="Joint group">
@@ -362,6 +355,15 @@ export default function FkDemo() {
           ))}
         </div>
       </div>
+      <p className="demo-hint">
+        Drag the robot to orbit it. Move any slider to take over and pose it by hand; the sliders are the
+        robot&apos;s own joints, read from its URDF with their real limits.
+      </p>
+      {reference && (
+        <p className="demo-hint fk-ref">
+          Reference: <a href={`https://www.youtube.com/shorts/${reference.id}`} target="_blank" rel="noreferrer">{reference.title}</a>, {reference.credit} on YouTube
+        </p>
+      )}
     </div>
   );
 }
