@@ -88,6 +88,7 @@ export default function Projects() {
             Coursework, hackathons, and team builds across robotics, machine learning, hardware, and the web.
             Some include an interactive demo or video.
           </p>
+          <p><Link viewTransition to="/autorob" className="text-link pp-autorob">AutoRob portfolio: robot videos and demos →</Link></p>
         </div>
       </section>
 
