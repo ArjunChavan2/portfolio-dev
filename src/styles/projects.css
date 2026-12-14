@@ -112,3 +112,4 @@
 .page-projects .pp-connect { padding: 72px 0 80px; margin-bottom: 56px; }
 .page-projects .pp-connect-lede { max-width: 62ch; color: var(--text-2); font-size: 17px; margin: -8px 0 28px; }
 .page-projects .pp-head h2 { scroll-margin-top: 88px; }
+.page-projects .pp-autorob { display: inline-flex; align-items: center; min-height: 44px; }
