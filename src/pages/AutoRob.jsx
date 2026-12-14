@@ -52,6 +52,7 @@ const PROJECTS = [
       'To drive a real MBot Omni, the runtime talks to the MBot Bridge websocket: it reads the SLAM map and pose, plans with the same A*, and sends the path to the robot\'s onboard controller. Unknown cells count as obstacles, so the planner never routes through unseen space.',
     ],
     video: 'p1-mbot',
+    label: 'Real robot · MBot Omni',
     caption: 'My Project 1 navigation system driving an MBot Omni through a maze, with the planned path on the laptop.',
   },
   {
@@ -61,6 +62,14 @@ const PROJECTS = [
     facts: '2 and 3 links · 4 integrators · PID',
     text: [
       'A real-time physics simulator for a planar arm with 2 or 3 links. I implemented the arm dynamics, four numerical integrators (Euler, midpoint, Verlet and RK4), a PID controller for each joint, and closed-form inverse kinematics to move the end effector to a clicked target.',
+    ],
+    spec: [
+      ['Arm', '2 or 3 links, uniform rods'],
+      ['Timestep', '2 ms'],
+      ['Integrators', 'Euler · midpoint · Verlet · RK4'],
+      ['PID gains, kp', '600 / 400 / 200 per joint'],
+      ['Integral limit', '10'],
+      ['Physics loop', 'paced to wall time'],
     ],
   },
   {
@@ -74,6 +83,7 @@ const PROJECTS = [
       'I ran a choreography on a real RX200 arm from a browser control panel that draws the arm with forward kinematics.',
     ],
     video: 'p3-rx200',
+    label: 'Real robot · RX200 arm',
     caption: 'The RX200 arm performing a wave choreography sent from my Project 3 runtime.',
   },
   {
@@ -83,6 +93,14 @@ const PROJECTS = [
     facts: 'Jacobian transpose · damped pseudoinverse',
     text: [
       'Iterative inverse kinematics for URDF robots: a geometric Jacobian, then steps by either the Jacobian transpose or a damped pseudoinverse until the end effector reaches the target.',
+    ],
+    spec: [
+      ['Robot model', 'any URDF, via the Project 3 parser'],
+      ['Jacobian', 'geometric, checked against finite differences'],
+      ['Step methods', 'Jacobian transpose · damped pseudoinverse'],
+      ['Stops when', 'within tolerance, or out of iterations'],
+      ['Joint limits', 'clamped in the full solve'],
+      ['Known limit', 'tested on planar arms only'],
     ],
   },
   {
@@ -94,6 +112,7 @@ const PROJECTS = [
       'A lidar check stops the robot for obstacles the map does not show. It marks the spot as blocked, plans a new route around it and keeps going. If the robot stops making progress, it backs up and replans, and after three failed recoveries it gives up and says why.',
     ],
     video: 'p6-mbot',
+    label: 'Real robot · MBot Omni',
     caption: 'A box is placed in the path after the map was made. The MBot Omni stops, plans a new route on the laptop map and drives around it.',
     pitch: {
       video: 'p6-pitch',
@@ -126,13 +145,21 @@ export default function AutoRob() {
               <a className="text-link" href={p.href} target="_blank" rel="noreferrer">Source on GitHub →</a>
             </p>
           </div>
-          {p.video && (
-            <figure>
+          {/* Every project gets the same evidence stage: a real robot video, or its spec from the code. */}
+          {p.video ? (
+            <figure className="ar-stage">
               <video controls preload="metadata" playsInline poster={media(`${p.video}.jpg`)} aria-label={p.caption}>
                 <source src={media(`${p.video}.mp4`)} type="video/mp4" />
               </video>
-              <figcaption>{p.caption}</figcaption>
+              <figcaption><span className="ar-label">{p.label}</span>{p.caption}</figcaption>
             </figure>
+          ) : (
+            <div className="ar-stage ar-stage-spec">
+              <span className="ar-label">Spec · from the code</span>
+              <dl>
+                {p.spec.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              </dl>
+            </div>
           )}
           {p.demo && <LazyDemo name={p.demo} />}
           {p.pitch && (
