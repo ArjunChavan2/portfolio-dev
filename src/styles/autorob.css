@@ -15,3 +15,6 @@
 @media (max-width: 760px) {
   .page-autorob .ar-project { grid-template-columns: 1fr; gap: 24px; padding-top: 48px; }
 }
+/* The pitch video is landscape, so it spans both columns. */
+.page-autorob .ar-pitch { grid-column: 1 / -1; min-width: 0; }
+.page-autorob .ar-pitch video { width: 100%; max-height: none; aspect-ratio: 16 / 9; }
