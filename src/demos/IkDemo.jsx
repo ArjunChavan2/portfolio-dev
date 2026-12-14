@@ -30,6 +30,7 @@ export default function IkDemo() {
   return (
     <div className="demo">
       <div className="demo-toolbar">
+        <div className="demo-opts">
         <div className="segmented" role="group" aria-label="Step method">
           {['pseudoinverse', 'transpose'].map((m) => (
             <button key={m} type="button" className={m === method ? 'active' : ''} aria-pressed={m === method} onClick={() => choose(m)}>
@@ -37,11 +38,23 @@ export default function IkDemo() {
             </button>
           ))}
         </div>
+        </div>
+        <div className="demo-actions">
+          <button type="button" className="btn btn-primary" onClick={() => aim(run.target)}>Solve again</button>
+          <button type="button" className="btn btn-secondary" onClick={() => choose(method)}>Reset</button>
+        </div>
       </div>
-      <PlanarArm joints={points(run.q)} target={run.target} reach={LENGTHS.reduce((a, b) => a + b)} onTarget={aim} label="Three-link arm solving inverse kinematics. Click to set a target." />
-      <p className="demo-hint" role="status">
-        {run.steps} steps, {(distance * 1000).toFixed(1)} mm from the target{done && distance >= TOLERANCE ? ' (not reached)' : ''}.
-      </p>
+      <PlanarArm joints={points(run.q)} target={run.target} reach={LENGTHS.reduce((a, b) => a + b)} onTarget={aim} label="Three-link arm solving inverse kinematics. Click to set a target."
+        readout={(
+          <dl className="demo-readout" role="status">
+            <div><dt>Steps</dt><dd>{run.steps}</dd></div>
+            <div><dt>Error (mm)</dt><dd>{(distance * 1000).toFixed(1)}</dd></div>
+            <div><dt>Status</dt><dd>{done ? (distance < TOLERANCE ? 'Reached' : 'Not reached') : 'Solving'}</dd></div>
+            <div><dt>Target x, y (m)</dt><dd>{run.target.map((v) => v.toFixed(2)).join(', ')}</dd></div>
+          </dl>
+        )}
+      />
+      <p className="demo-hint">Click the canvas or use the sliders to move the target; the arm solves toward it step by step.</p>
     </div>
   );
 }

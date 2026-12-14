@@ -43,20 +43,36 @@ export default function PendularmDemo() {
     setpoint.current = goal;
   };
 
+  const reset = () => { sim.current = rest(); };
+
   return (
     <div className="demo">
       <div className="demo-toolbar">
-        <button type="button" className="btn btn-primary" aria-pressed={pid} onClick={() => setPid((on) => !on)}>
-          {pid ? 'Turn PID off' : 'Turn PID on'}
-        </button>
-        <label>
-          Integrator{' '}
-          <select value={method} onChange={(e) => setMethod(e.target.value)}>
-            {Object.keys(INTEGRATORS).map((m) => <option key={m}>{m}</option>)}
-          </select>
-        </label>
+        <div className="demo-opts">
+          <label>
+            Integrator
+            <select value={method} onChange={(e) => setMethod(e.target.value)}>
+              {Object.keys(INTEGRATORS).map((m) => <option key={m}>{m}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="demo-actions">
+          <button type="button" className="btn btn-primary" aria-pressed={pid} onClick={() => setPid((on) => !on)}>
+            {pid ? 'Turn PID off' : 'Turn PID on'}
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={reset}>Reset</button>
+        </div>
       </div>
-      <PlanarArm joints={points(q, [1, 1, 1])} target={target} reach={3} onTarget={aim} label="Three-link arm under gravity. Click to set a target." />
+      <PlanarArm joints={points(q, [1, 1, 1])} target={target} reach={3} onTarget={aim} label="Three-link arm under gravity. Click to set a target."
+        readout={(
+          <dl className="demo-readout">
+            <div><dt>Controller</dt><dd>{pid ? 'PID on' : 'PID off'}</dd></div>
+            <div><dt>Integrator</dt><dd>{method}</dd></div>
+            <div><dt>Target x, y (m)</dt><dd>{target.map((v) => v.toFixed(2)).join(', ')}</dd></div>
+            <div><dt>Joint angles (deg)</dt><dd>{q.map((v) => ((v * 180) / Math.PI).toFixed(0)).join(', ')}</dd></div>
+          </dl>
+        )}
+      />
       <p className="demo-hint">Click to move the target. Turn the PID off and the arm swings under gravity.</p>
     </div>
   );

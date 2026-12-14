@@ -194,8 +194,6 @@
   .page-project .pd-demo-head { padding: 0 8px; }
   .page-project .demo { padding: 10px; border-radius: 14px; }
   .page-project .demo .segmented button { padding: 8px 12px; }
-  .page-project .demo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .page-project .demo-stats div:last-child { grid-column: 1 / -1; }
   .page-project .pd-section { padding-top: 56px; }
   .page-project .pd-section > h2 { margin-bottom: 20px; }
   .page-project .pd-step { padding: 18px 0; gap: 4px 12px; grid-template-columns: 32px minmax(0, 1fr); }
