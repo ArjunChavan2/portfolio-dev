@@ -44,11 +44,13 @@
 .page-autorob .ar-index a:hover { background: var(--bg-subtle); }
 .page-autorob .ar-index span { font: 500 13px var(--mono); color: var(--muted); }
 .page-autorob .ar-metrics { display: grid; grid-template-columns: repeat(3, auto); gap: 24px; justify-content: start; }
-.page-autorob .ar-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: 20ch; }
+.page-autorob .ar-metrics div { display: flex; flex-direction: column; max-width: 20ch; }
+.page-autorob .ar-metrics dd { order: -1; }
 .page-autorob .ar-metrics dd { margin: 0; font: 600 28px var(--mono); color: var(--text); }
 .page-autorob .ar-metrics dt { font: 400 13px/1.4 var(--font); color: var(--muted); }
 .page-autorob .ar-project { scroll-margin-top: 56px; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Scoped to this page so other routes keep instant scrolling. */
+@media (prefers-reduced-motion: no-preference) { html:has(.page-autorob) { scroll-behavior: smooth; } }
 @media (max-width: 800px) {
   .page-autorob .ar-intro { grid-template-columns: 1fr; gap: 24px; }
   .page-autorob .ar-metrics { grid-template-columns: 1fr; gap: 16px; }
