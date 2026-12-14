@@ -1,10 +1,10 @@
 // Course portfolio for AutoRob (EECS 367): Projects 1 to 4.
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import { applyMeta, PAGES } from '../seo';
 import { asset } from '../site';
-// The demo band and frame styles are shared with the project pages.
+// The demo frame styles are shared with the project pages.
 import '../styles/project-detail.css';
 import '../styles/autorob.css';
 
@@ -12,9 +12,30 @@ const media = (name) => asset(`media/autorob/${name}`);
 const repo = (name) => `https://github.com/ArjunChavan2/${name}`;
 
 const DEMOS = {
-  astar: { label: 'A* planner', Demo: lazy(() => import('../demos/AStarDemo')) },
-  fk: { label: 'Forward kinematics', Demo: lazy(() => import('../demos/FkDemo')) },
+  astar: lazy(() => import('../demos/AStarDemo')),
+  pendularm: lazy(() => import('../demos/PendularmDemo')),
+  fk: lazy(() => import('../demos/FkDemo')),
+  ik: lazy(() => import('../demos/IkDemo')),
 };
+
+// Loads a demo only once its section is close, so four of them don't all start at once.
+function LazyDemo({ name }) {
+  const ref = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) setNear(true); }, { rootMargin: '400px' });
+    seen.observe(ref.current);
+    return () => seen.disconnect();
+  }, []);
+  const Demo = DEMOS[name];
+  const loading = <div className="demo-loading">Loading demo…</div>;
+  return (
+    <div className="ar-demo" ref={ref}>
+      <h3>Try it in the browser</h3>
+      {near ? <Suspense fallback={loading}><Demo /></Suspense> : loading}
+    </div>
+  );
+}
 
 // Looked up by title so the case study links follow the slugs in slugs.json.
 const caseStudy = (title) => `/projects/${projects.find((p) => p.title === title).slug}`;
@@ -23,6 +44,7 @@ const PROJECTS = [
   {
     title: 'Project 1: A* path planning',
     href: repo('A-Star-Path-Planning'),
+    demo: 'astar',
     study: caseStudy('A* Path Planning and MBot Navigation'),
     facts: '4-connected A* · binary min-heap · MBot Omni',
     text: [
@@ -35,6 +57,7 @@ const PROJECTS = [
   {
     title: 'Project 2: Pendularm',
     href: repo('Pendularm'),
+    demo: 'pendularm',
     facts: '2 and 3 links · 4 integrators · PID',
     text: [
       'A real-time physics simulator for a planar arm with 2 or 3 links. I implemented the arm dynamics, four numerical integrators (Euler, midpoint, Verlet and RK4), a PID controller for each joint, and closed-form inverse kinematics to move the end effector to a clicked target.',
@@ -45,6 +68,7 @@ const PROJECTS = [
   {
     title: 'Project 3: Forward kinematics',
     href: repo('Forward-Kinematics'),
+    demo: 'fk',
     study: caseStudy('Forward and Inverse Kinematics for URDF Robots'),
     facts: 'URDF parser · /tf every 0.1 s · RX200',
     text: [
@@ -57,6 +81,7 @@ const PROJECTS = [
   {
     title: 'Project 4: Inverse kinematics',
     href: repo('Inverse-Kinematics'),
+    demo: 'ik',
     facts: '10 steps · 4.29 mm error · 3-link sim',
     text: [
       'Iterative inverse kinematics for URDF robots: a geometric Jacobian, then steps by either the Jacobian transpose or a damped pseudoinverse until the end effector reaches the target.',
@@ -68,8 +93,6 @@ const PROJECTS = [
 
 export default function AutoRob() {
   useEffect(() => { applyMeta(PAGES.autorob); }, []);
-  const [demo, setDemo] = useState('astar');
-  const { Demo } = DEMOS[demo];
   return (
     <article className="page-project page-autorob">
       <header className="container">
@@ -79,24 +102,6 @@ export default function AutoRob() {
         adds to one robot runtime that I built with AI coding tools, as the course intends.
       </p>
       </header>
-      <section className="pd-band pd-demo on-dark" aria-labelledby="demo-title">
-        <div className="container">
-          <div className="pd-demo-head">
-            <h2 id="demo-title">Try it in the browser</h2>
-            <p>Browser versions of the Project 1 planner and the Project 3 kinematics.</p>
-          </div>
-          <div className="segmented" role="group" aria-label="Demo">
-            {Object.entries(DEMOS).map(([key, d]) => (
-              <button key={key} type="button" className={key === demo ? 'active' : ''} aria-pressed={key === demo} onClick={() => setDemo(key)}>
-                {d.label}
-              </button>
-            ))}
-          </div>
-          <Suspense fallback={<div className="demo-loading">Loading demo…</div>}>
-            <Demo />
-          </Suspense>
-        </div>
-      </section>
       <div className="container">
       {PROJECTS.map((p) => (
         <section key={p.title} className="ar-project" aria-label={p.title}>
@@ -119,6 +124,7 @@ export default function AutoRob() {
             )}
             <figcaption>{p.caption}</figcaption>
           </figure>
+          <LazyDemo name={p.demo} />
         </section>
       ))}
       </div>
