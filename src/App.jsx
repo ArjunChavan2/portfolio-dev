@@ -7,6 +7,7 @@ import ProjectDetail from './pages/ProjectDetail';
 import Experience from './pages/Experience';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import AutoRob from './pages/AutoRob';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -24,6 +25,7 @@ export const routes = [
       { path: 'projects/:slug', element: <ProjectDetail /> },
       { path: 'experience', element: <Experience /> },
       { path: 'contact', element: <Contact /> },
+      { path: 'autorob', element: <AutoRob /> },
       { path: '*', element: <NotFound /> },
     ],
   },

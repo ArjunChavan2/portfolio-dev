@@ -36,7 +36,7 @@ const slugs = [...new Set(titles.map((t) => slugByTitle[t] || slugify(t)))];
 const titleBySlug = new Map(titles.map((t) => [slugByTitle[t] || slugify(t), t]));
 const projectBySlug = new Map(readJson('src/data/resume.json').projects.map((p) => [slugByTitle[p.title] || slugify(p.title), p]));
 
-const routes = ['projects', 'experience', 'contact', ...slugs.map((s) => `projects/${s}`)];
+const routes = ['projects', 'experience', 'contact', 'autorob', ...slugs.map((s) => `projects/${s}`)];
 for (const route of routes) {
   const dir = path.join(dist, route);
   fs.mkdirSync(dir, { recursive: true });
