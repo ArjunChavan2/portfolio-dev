@@ -513,9 +513,7 @@ main h1 { animation: title-in .3s ease both; }
 .fk-joint input { width: 100%; }
 .fk-joint output { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
 
-/* Reference clip inside the robot's panel: robot on the left, the Short on the right. The
-   panel takes the scene's charcoal (the project viewer's), in light and dark mode alike. */
-.fk-stage { display: grid; gap: 16px; align-items: start; }
+/* The robot's scene, with readouts on it */
 .fk-stage .demo-canvas { position: relative; }
 /* Readouts sit on the scene itself, in its charcoal, and let drags through to the canvas */
 .fk-stats {
@@ -526,31 +524,10 @@ main h1 { animation: title-in .3s ease both; }
 .fk-stats dt { font-size: 11px; font-weight: 500; color: #a3abb6; }
 .fk-stats dd { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; color: #e6e9ee; font-variant-numeric: tabular-nums; }
 .fk-stats .muted { color: #a3abb6; font-weight: 500; }
-.fk-stage.has-ref {
-  grid-template-columns: minmax(0, 1fr) clamp(200px, 28%, 290px);
-  gap: 0;
-  align-items: stretch;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  background: #15171b;
-}
-.fk-stage.has-ref .demo-canvas { min-height: 440px; }
-.fk-stage.has-ref .demo-canvas canvas { position: absolute; inset: 0; border: 0; border-radius: 0; }
-.fk-ref { margin: 0; }
-.fk-stage.has-ref .fk-ref { display: flex; flex-direction: column; border-left: 1px solid #2b2f36; }
-.fk-ref-frame { position: relative; aspect-ratio: 9 / 16; width: 100%; overflow: hidden; background: var(--video-bg); }
-.fk-ref-player, .fk-ref-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.fk-ref-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: #f3f1ec; font-size: 14px; }
-.fk-ref figcaption { margin: 0; padding: 8px 10px; font-size: 12px; color: #a3abb6; }
-.fk-stage.has-ref .fk-ref figcaption a { color: #e6e9ee; }
+/* 44px tap target without changing the line */
+.fk-ref a { display: inline-block; padding: 12px 2px; margin: -12px 0; text-decoration: underline; }
 @media (max-width: 720px) {
-  .fk-stage.has-ref { grid-template-columns: 1fr; }
-  .fk-stage.has-ref .demo-canvas { min-height: 360px; }
   .fk-stats div:nth-child(n+3) { display: none; }
-  .fk-stage.has-ref .fk-ref { align-items: center; border-left: 0; border-top: 1px solid #2b2f36; }
-  /* Short enough that the robot and the clip fit on one phone screen together */
-  .fk-ref-frame { width: auto; height: 300px; }
 }
 
 /* Labels, dates, tags and figures in monospace: the readout voice of the demos, used site-wide */
