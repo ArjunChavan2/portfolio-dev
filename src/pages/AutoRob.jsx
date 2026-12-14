@@ -1,4 +1,4 @@
-// Course portfolio for AutoRob (EECS 367): Projects 1 to 4.
+// Course portfolio for AutoRob (EECS 367): Projects 1 to 4 and 6.
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
@@ -85,6 +85,22 @@ const PROJECTS = [
       'Iterative inverse kinematics for URDF robots: a geometric Jacobian, then steps by either the Jacobian transpose or a damped pseudoinverse until the end effector reaches the target.',
     ],
   },
+  {
+    title: 'Project 6: Navigation that replans',
+    href: repo('A-Star-Path-Planning'),
+    facts: 'behavior tree · lidar check · replan and recover',
+    text: [
+      'Project 1 sent the robot one path and hoped the room stayed the same. For Project 6 the runtime drives the MBot Omni itself with a behavior tree that it ticks every half second: is the robot at the goal, is the path still clear on a freshly read SLAM map, is the robot still moving, then follow the next waypoint.',
+      'A lidar check stops the robot for obstacles the map does not show. It marks the spot as blocked, plans a new route around it and keeps going. If the robot stops making progress, it backs up and replans, and after three failed recoveries it gives up and says why.',
+    ],
+    video: 'p6-mbot',
+    caption: 'A box is placed in the path after the map was made. The MBot Omni stops, plans a new route on the laptop map and drives around it.',
+    pitch: {
+      video: 'p6-pitch',
+      title: 'The pitch',
+      caption: 'A 70 second pitch: the problem, the plan for indoor delivery robots, and how I would measure the return. The hospital and lab use is a plan; today it is a class prototype.',
+    },
+  },
 ];
 
 export default function AutoRob() {
@@ -94,7 +110,7 @@ export default function AutoRob() {
       <header className="container">
       <h1>AutoRob portfolio</h1>
       <p className="ar-lede">
-        My work on Projects 1 through 4 of AutoRob (EECS 367) at the University of Michigan. Each project
+        My work on Projects 1 through 4 and Project 6 of AutoRob (EECS 367) at the University of Michigan. Each project
         adds to one robot runtime that I built with AI coding tools, as the course intends.
       </p>
       </header>
@@ -118,7 +134,16 @@ export default function AutoRob() {
               <figcaption>{p.caption}</figcaption>
             </figure>
           )}
-          <LazyDemo name={p.demo} />
+          {p.demo && <LazyDemo name={p.demo} />}
+          {p.pitch && (
+            <figure className="ar-pitch">
+              <h3>{p.pitch.title}</h3>
+              <video controls preload="metadata" playsInline poster={media(`${p.pitch.video}.jpg`)} aria-label={p.pitch.caption}>
+                <source src={media(`${p.pitch.video}.mp4`)} type="video/mp4" />
+              </video>
+              <figcaption>{p.pitch.caption}</figcaption>
+            </figure>
+          )}
         </section>
       ))}
       </div>

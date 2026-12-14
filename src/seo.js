@@ -7,7 +7,7 @@ export const PAGES = {
   '': { title: NAME, description: 'Arjun Chavan: computer science at the University of Michigan. Full-stack, ML, and robotics.' },
   projects: { title: `Projects | ${NAME}`, description: 'Robotics, machine learning and full-stack projects by Arjun Chavan, with live browser demos of a path planner and a robot arm.' },
   experience: { title: `Experience | ${NAME}`, description: 'Work and research experience of Arjun Chavan, a University of Michigan computer science student.' },
-  autorob: { title: `AutoRob portfolio | ${NAME}`, description: 'AutoRob Projects 1 to 4: A* navigation on an MBot Omni, a simulated arm, and forward and inverse kinematics, with an RX200 arm demo.' },
+  autorob: { title: `AutoRob portfolio | ${NAME}`, description: 'AutoRob Projects 1 to 4 and 6: A* navigation and replanning on an MBot Omni, a simulated arm, and kinematics on an RX200 arm.' },
   contact: { title: `Contact | ${NAME}`, description: 'Get in touch with Arjun Chavan by email, LinkedIn or GitHub.' },
 };
 
