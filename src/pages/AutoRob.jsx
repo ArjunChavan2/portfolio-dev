@@ -23,7 +23,7 @@ const PROJECTS = [
   {
     title: 'Project 1: A* path planning',
     href: repo('A-Star-Path-Planning'),
-    study: caseStudy('A* Path Planner and Robotics Runtime'),
+    study: caseStudy('A* Path Planning and MBot Navigation'),
     facts: '4-connected A* · binary min-heap · MBot Omni',
     text: [
       'I built a ROS-style runtime in Python (standard library only) with topics and services over a rosbridge-style TCP and JSON gateway. On top of it run a binary min-heap written from scratch and an A* planner over 2D occupancy grids.',
@@ -45,7 +45,7 @@ const PROJECTS = [
   {
     title: 'Project 3: Forward kinematics',
     href: repo('Forward-Kinematics'),
-    study: caseStudy('Forward Kinematics for URDF Robots'),
+    study: caseStudy('Forward and Inverse Kinematics for URDF Robots'),
     facts: 'URDF parser · /tf every 0.1 s · RX200',
     text: [
       'A URDF parser and forward kinematics solver that place every link of a robot from its joint angles. Nodes publish the transforms over the same gateway, and a state machine steps through saved choreographies.',
