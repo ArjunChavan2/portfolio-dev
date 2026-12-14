@@ -87,7 +87,7 @@ const PROJECTS = [
   },
   {
     title: 'Project 6: Navigation that replans',
-    href: repo('A-Star-Path-Planning'),
+    href: repo('advanced-path-planning'),
     facts: 'behavior tree · lidar check · replan and recover',
     text: [
       'Project 1 sent the robot one path and hoped the room stayed the same. For Project 6 the runtime drives the MBot Omni itself with a behavior tree that it ticks every half second: is the robot at the goal, is the path still clear on a freshly read SLAM map, is the robot still moving, then follow the next waypoint.',
