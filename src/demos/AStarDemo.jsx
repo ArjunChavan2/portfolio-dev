@@ -293,12 +293,12 @@ export default function AStarDemo() {
 
       <dl className="demo-readout">
         <div>
-          <dt>Nodes expanded</dt>
-          <dd>{stats ? stats.expanded.toLocaleString() : '—'}</dd>
-        </div>
-        <div>
-          <dt>Path length</dt>
-          <dd>{stats ? (stats.length === null ? 'No path' : `${stats.length} cells`) : '—'}</dd>
+          <dt>Nodes expanded, path length</dt>
+          <dd>
+            {stats
+              ? <>{stats.expanded.toLocaleString()} <span className="muted">{stats.length === null ? 'no path' : `${stats.length} cells`}</span></>
+              : <span className="muted">run A* to see</span>}
+          </dd>
         </div>
         <div>
           <dt>A* vs. Dijkstra on this map</dt>
