@@ -138,6 +138,11 @@ export default function AutoRob() {
           <p className="ar-lede">
             My work on Projects 1 through 4 and Project 6 of AutoRob (EECS 367) at the University of Michigan.
           </p>
+          <dl className="ar-metrics">
+            <div><dt>A* vs Dijkstra node expansions on the demo maze</dt><dd>191 vs 322</dd></div>
+            <div><dt>transform publish interval (Project 3)</dt><dd>0.1 s</dd></div>
+            <div><dt>real robots: MBot Omni and RX200 arm</dt><dd>2</dd></div>
+          </dl>
         </div>
         <div className="ar-side">
           <nav aria-label="Projects">
@@ -149,11 +154,6 @@ export default function AutoRob() {
               ))}
             </ol>
           </nav>
-          <dl className="ar-metrics">
-            <div><dt>A* vs Dijkstra node expansions on the demo maze</dt><dd>191 vs 322</dd></div>
-            <div><dt>transform publish interval (Project 3)</dt><dd>0.1 s</dd></div>
-            <div><dt>real robots: MBot Omni and RX200 arm</dt><dd>2</dd></div>
-          </dl>
         </div>
       </div>
       </header>
