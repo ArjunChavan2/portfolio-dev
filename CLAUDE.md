@@ -27,6 +27,11 @@ Prod has its own squash history. In `~/Documents/GitHub/portfolio`: branch
 lint + `VITE_BASE=/portfolio/ npm run build`, PR titled "Ship ... from dev"
 saying which dev commit prod matched before, squash-merge.
 
+Before changing UI, copy, layout, motion, or project pages, read
+`design_choices.md` in full and follow its order of authority. For
+`/autorob`, assignment and technical constraints outrank the visual
+section. If a change conflicts with the file, stop and ask Arjun.
+
 ## Design rules (already applied site-wide; keep them)
 - **One accent:** Michigan maize `var(--accent)` only on primary buttons and
   active states. Links and decoration use `var(--text)`.
