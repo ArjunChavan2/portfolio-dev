@@ -282,7 +282,7 @@ p a:hover { text-decoration-color: currentColor; }
 .demo-readout dd { margin: 0 0 1px; font: 600 17px var(--mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .demo-readout .muted { font-weight: 500; font-size: 13px; }
 /* Planar arms: canvas left, readouts and target sliders in a rail on the right */
-.demo-split { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.demo-split { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .demo-split .demo-canvas { justify-content: flex-start; }
 .demo-rail .demo-readout { flex-direction: column; margin-top: 0; }
 .demo-rail .demo-readout div { flex: none; }
@@ -510,6 +510,9 @@ main h1 { animation: title-in .3s ease both; }
 /* Vertical swipes scroll past the robot on phones; sideways drags still orbit it */
 .demo-canvas canvas.fk { cursor: grab; touch-action: pan-y; }
 .fk-joints { margin-top: 20px; }
+.fk-zoom label:first-child { flex: 1 1 240px; }
+.fk-zoom label:first-child input { flex: 1; min-width: 0; }
+@media (min-width: 641px) { .fk-joints .segmented { display: flex; width: 100%; } .fk-joints .segmented button { flex: 1; } }
 .fk-joints .segmented { max-width: 100%; overflow-x: auto; }
 .fk-joints .segmented button { white-space: nowrap; }
 .fk-joints .segmented button.active .demo-value { color: inherit; opacity: .75; }
