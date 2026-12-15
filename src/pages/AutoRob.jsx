@@ -136,8 +136,7 @@ export default function AutoRob() {
         <div>
           <h1>AutoRob portfolio</h1>
           <p className="ar-lede">
-            My work on Projects 1 through 4 and Project 6 of AutoRob (EECS 367) at the University of Michigan. Each project
-            adds to one robot runtime that I built with AI coding tools, as the course intends.
+            My work on Projects 1 through 4 and Project 6 of AutoRob (EECS 367) at the University of Michigan.
           </p>
         </div>
         <div className="ar-side">
