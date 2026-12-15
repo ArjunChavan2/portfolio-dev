@@ -63,7 +63,7 @@ export default function FkDemo() {
   const [choreo, setChoreo] = useState('orangeJustice');
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(CHOREOS.orangeJustice.speed ?? 1);
-  const [distance, setDistance] = useState(2.8);
+  const [distance, setDistance] = useState(2.2);
   const [showFrames, setShowFrames] = useState(false);
   const [groupIndex, setGroupIndex] = useState(0);
   const [readout, setReadout] = useState({ links: 0, hand: [0, 0, 0], pose: 'home' });
@@ -74,7 +74,7 @@ export default function FkDemo() {
     state: null, elapsed: 0, playing: false, speed: 1, manual: false, visible: true,
   });
   // The project viewer's camera: in front of the robot (it faces +x), slightly to its left.
-  const camera = useRef({ azimuth: 0.263, elevation: 0.306, distance: 2.8, target: [0, 0, 0.45] });
+  const camera = useRef({ azimuth: 0.263, elevation: 0.306, distance: 2.2, target: [0, 0, 0.5] });
   const dirty = useRef(true);
   const frame = useRef(0);
   const uiClock = useRef(0);
@@ -206,7 +206,7 @@ export default function FkDemo() {
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
       const width = Math.max(240, Math.floor(wrap.clientWidth));
-      const height = Math.round(Math.min(560, Math.max(320, width * 0.6)));
+      const height = Math.round(Math.min(560, Math.max(320, width * 0.5)));
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
@@ -321,7 +321,7 @@ export default function FkDemo() {
         </div>
       </dl>
 
-      <div className="demo-controls">
+      <div className="demo-controls fk-zoom">
         <label>
           Zoom
           <input

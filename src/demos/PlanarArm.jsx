@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 const SIZE = 480;
+const PAD = 1.06; // workspace circle nearly touches the frame
 
 // The canvas both planar demos draw on. Click to set a target; the sliders do the same from a keyboard.
 export default function PlanarArm({ joints, target, reach, onTarget, label, readout }) {
@@ -16,12 +17,12 @@ export default function PlanarArm({ joints, target, reach, onTarget, label, read
     canvas.width = SIZE * dpr;
     canvas.height = SIZE * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const scale = SIZE / 2 / (reach * 1.15);
+    const scale = SIZE / 2 / (reach * PAD);
     const at = ([x, y]) => [SIZE / 2 + x * scale, SIZE / 2 - y * scale];
 
     ctx.fillStyle = v('--demo-bg');
     ctx.fillRect(0, 0, SIZE, SIZE);
-    ctx.strokeStyle = v('--demo-grid');
+    ctx.strokeStyle = v('--border-strong');
     ctx.setLineDash([4, 6]);
     ctx.beginPath();
     ctx.arc(SIZE / 2, SIZE / 2, reach * scale, 0, 2 * Math.PI);
@@ -50,7 +51,7 @@ export default function PlanarArm({ joints, target, reach, onTarget, label, read
 
   const click = (e) => {
     const r = ref.current.getBoundingClientRect();
-    const span = 2 * reach * 1.15;
+    const span = 2 * reach * PAD;
     onTarget([((e.clientX - r.left) / r.width - 0.5) * span, (0.5 - (e.clientY - r.top) / r.height) * span]);
   };
 
